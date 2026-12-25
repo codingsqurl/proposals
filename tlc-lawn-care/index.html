@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLC Lawn Care and Snow Removal | Lawn Care &amp; Snow Removal in Colorado Springs, CO</title>
+<meta name="description" content="TLC Lawn Care and Snow Removal: Lawn Care &amp; Snow Removal in Colorado Springs, CO. Six years of Broadmoor lawns, and driveways cleared before you leave for work. Call (719) 641-4191.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f6f4a">
+<meta name="format-detection" content="telephone=yes">
+<style>
+/* Trade site template. Mobile-first: base styles target a 375px phone,
+   media queries add layout for wider screens. No web fonts: the system
+   font stack renders immediately. Colors from config arrive as the
+   --accent* custom properties, written by bin/new-site. */
+:root {
+  --accent: #1f6f4a;
+  --accent-ink: #ffffff;
+  --accent-text: #1f6f4a;
+  --ink: #1b1d1f;
+  --muted: #4a4f55;
+  --line: #d9d5cc;
+  --paper: #ffffff;
+  --surface: #f4f2ed;
+  --focus: #1a56db;
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font: 17px/1.55 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  padding-bottom: 72px; /* room for the mobile call bar */
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-text); text-underline-offset: 0.15em; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+h1 { font-size: 2.15rem; font-weight: 800; }
+h2 { font-size: 1.7rem; font-weight: 800; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+.narrow { max-width: 640px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Focus: always visible, never removed. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn:focus-visible, .callbar:focus-visible, .top-call:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.skip {
+  position: absolute; left: 8px; top: -60px; z-index: 50;
+  background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 6px;
+}
+.skip:focus { top: 8px; }
+.banner {
+  margin: 0; padding: 6px 18px; text-align: center; line-height: 1.35;
+  background: #fff4c2; color: #3d3200; border-bottom: 2px solid #e0c040;
+  font-size: 0.8rem; font-weight: 600;
+}
+/* Header */
+.top { border-bottom: 1px solid var(--line); background: var(--paper); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.brand { margin: 0; font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+.brand-trade { display: block; font-weight: 500; font-size: 0.82rem; color: var(--muted); }
+.top-call {
+  display: none; font-weight: 700; text-decoration: none; white-space: nowrap;
+  color: var(--accent-ink); background: var(--accent); padding: 10px 14px; border-radius: var(--radius);
+}
+/* Hero */
+.hero { padding: 22px 0 28px; background: var(--surface); }
+.tagline { font-size: 1.05rem; color: var(--muted); margin-bottom: 16px; }
+.btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 52px; padding: 10px 18px; border-radius: var(--radius);
+  font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer;
+}
+.btn-call { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); }
+.btn-label { font-size: 0.85rem; font-weight: 600; }
+.btn-number { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; }
+.btn-ghost { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.btn:hover { filter: brightness(0.95); }
+.emergency { font-weight: 700; margin: 14px 0 0; }
+.btn-ghost { margin-top: 14px; }
+.facts { display: grid; gap: 0; margin: 12px 0 0; border-top: 1px solid var(--line); }
+.fact {
+  display: grid; grid-template-columns: 7.2em 1fr; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid var(--line);
+}
+.fact dt { font-weight: 700; font-size: 0.9rem; color: var(--muted); padding-top: 1px; }
+.fact dd { margin: 0; font-weight: 600; }
+.hero-photo { margin: 22px 0 0; }
+.hero-photo img, .gallery img { border-radius: var(--radius); }
+/* Photoless hero: the first build a prospect sees has no photos, so the
+   accent color, the headline (trade in city) and the call button carry it.
+   The accent block runs behind the head; the facts card straddles its edge. */
+.hero-type {
+  padding: 22px 0 28px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top / 100% calc(100% - 120px) no-repeat,
+    var(--surface);
+}
+.hero-type .hero-head { color: var(--accent-ink); }
+.hero-type h1 { font-size: 2.25rem; line-height: 1.05; }
+.hero-type h1::before {
+  content: ""; display: block; width: 44px; height: 5px; margin-bottom: 16px;
+  background: currentColor; border-radius: 3px;
+}
+.hero-type .tagline { color: inherit; font-size: 1.05rem; }
+.hero-type .btn-call { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+.hero-type .btn-call:focus-visible { outline-color: var(--accent-ink); box-shadow: 0 0 0 6px var(--accent); }
+.hero-type .hero-facts {
+  margin-top: 18px; padding: 4px 18px 18px; background: var(--paper);
+  border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+.hero-type .facts { border-top: 0; margin-top: 0; }
+/* Services */
+.services, .work, .about, .estimate { padding: 40px 0; }
+.service-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.service {
+  padding: 16px 18px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--paper);
+}
+.service h3 { margin-bottom: 0.25em; }
+.service p { margin: 0; color: var(--muted); }
+/* Call band: a second, unmissable call action between services and details. */
+.callband { padding: 32px 0; background: var(--ink); color: #fff; }
+.callband h2 { color: #fff; }
+.callband p { color: #e4e5e7; }
+.callband .btn-call:focus-visible { box-shadow: 0 0 0 6px var(--ink); outline-color: #fff; }
+.callband-row { display: grid; gap: 8px; }
+/* Proposal notice: slim and quiet, but always first on the page. */
+.proposal { background: #26292d; color: #e9eaec; font-size: 0.82rem; line-height: 1.4; }
+.proposal p { margin: 0 auto; padding-top: 7px; padding-bottom: 7px; }
+.proposal a { white-space: nowrap; }
+.proposal strong { color: #fff; }
+.proposal a { color: #fff; }
+/* Gallery */
+.work { background: var(--surface); }
+.gallery { display: grid; gap: 16px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
+/* About, area, hours */
+.about-grid { display: grid; gap: 24px; }
+.about h3 { margin-top: 1.2em; }
+.area-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.area-list li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.cred-list { padding-left: 1.2em; margin: 0; }
+.hours { border-collapse: collapse; width: 100%; max-width: 420px; }
+.hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.hours th { font-weight: 700; padding-right: 16px; }
+.contact-lines { margin-top: 16px; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+/* Estimate form */
+.estimate { background: var(--surface); }
+.form { display: grid; gap: 6px; }
+.form label { font-weight: 700; margin-top: 10px; }
+.opt { font-weight: 400; color: var(--muted); }
+.form input, .form select, .form textarea {
+  font: inherit; width: 100%; padding: 12px; min-height: 48px;
+  border: 2px solid #6b6f75; border-radius: 8px; background: #fff; color: var(--ink);
+}
+.form textarea { resize: vertical; }
+.btn-submit { margin-top: 16px; background: var(--ink); color: #fff; border: 2px solid var(--ink); font-size: 1.1rem; }
+.form-note { font-size: 0.92rem; color: var(--muted); margin-top: 10px; }
+/* Footer */
+.foot { padding: 32px 0; background: var(--ink); color: #f2f2f2; }
+.foot a { color: #fff; }
+.foot p { margin: 0 0 6px; }
+.foot-name { font-weight: 800; font-size: 1.1rem; }
+.foot-small { font-size: 0.85rem; color: #c9cbce; margin-top: 12px; }
+/* Sticky call bar: phones only. */
+.callbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 60px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 800; font-size: 1.2rem; text-decoration: none;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 600px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .service-list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .callbar { display: none; }
+  .top-call { display: inline-block; }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.2rem; }
+  h3 { font-size: 1.45rem; }
+  .hero { padding: 44px 0 52px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr 1fr; column-gap: 48px; align-items: center;
+    grid-template-areas: "head photo" "facts photo";
+  }
+  .hero-head { grid-area: head; }
+  .hero-facts { grid-area: facts; }
+  .hero-photo { grid-area: photo; margin: 0; }
+  .hero-type { padding: 64px 0; background: var(--accent); }
+  .hero-type .hero-grid { grid-template-areas: "head facts"; grid-template-columns: 1.2fr 1fr; }
+  .hero-type h1 { font-size: 3.4rem; }
+  .hero-type .hero-facts { margin-top: 0; padding: 10px 26px 26px; }
+  .callband { padding: 44px 0; }
+  .callband-row { grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
+  .callband .btn-call { min-width: 300px; }
+  .btn-call, .btn-ghost { max-width: 420px; }
+  .service-list { grid-template-columns: repeat(3, 1fr); }
+  .about-grid { grid-template-columns: 1.3fr 1fr; gap: 48px; }
+  .services, .work, .about, .estimate { padding: 64px 0; }
+}
+@media print {
+  .callbar, .skip, .banner { display: none; }
+  body { padding-bottom: 0; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"TLC Lawn Care and Snow Removal","description":"Six years of Broadmoor lawns, and driveways cleared before you leave for work.","telephone":"+17196414191","address":{"@type":"PostalAddress","addressLocality":"Colorado Springs","addressRegion":"CO","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Broadmoor"},{"@type":"City","name":"Cheyenne Mountain"},{"@type":"City","name":"Skyway"},{"@type":"City","name":"Stratton Meadows"},{"@type":"City","name":"Ivywild"}],"foundingDate":"2017"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="proposal" aria-label="About this page">
+  <p class="wrap"><strong>Free website proposal for TLC Lawn Care and Snow Removal</strong>, made unsolicited by Abel Garcia. Not affiliated with TLC Lawn Care and Snow Removal. No obligation. Reply to the message this link came in.</p>
+</aside>
+<header class="top">
+  <div class="wrap top-row">
+    <p class="brand">TLC Lawn Care and Snow Removal<span class="brand-trade">Lawn Care &amp; Snow Removal</span></p>
+    <a class="top-call" href="tel:+17196414191">Call (719) 641-4191</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero hero-type" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-head">
+        <h1 id="hero-title">Lawn Care &amp; Snow Removal in Colorado Springs</h1>
+        <p class="tagline">Six years of Broadmoor lawns, and driveways cleared before you leave for work.</p>
+        <a class="btn btn-call" href="tel:+17196414191">
+          <span class="btn-label">Call now</span>
+          <span class="btn-number">(719) 641-4191</span>
+        </a>
+      </div>
+      <div class="hero-facts">
+        <dl class="facts">
+          <div class="fact">
+            <dt>Service area</dt>
+            <dd>The Broadmoor area and southwest Colorado Springs</dd>
+          </div>
+          <div class="fact">
+            <dt>Hours</dt>
+            <dd>Storm days: Snow routes start early</dd>
+          </div>
+          <div class="fact">
+            <dt>In business</dt>
+            <dd>Since 2017</dd>
+          </div>
+        </dl>
+        <a class="btn btn-ghost" href="#estimate">Request an estimate</a>
+        <p class="emergency">Winter snow removal for existing lawn customers and new ones.</p>
+      </div>
+    </div>
+  </section>
+  <section class="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Lawn Care &amp; Snow Removal services</h2>
+      <ul class="service-list">
+        <li class="service">
+          <h3>Weekly mowing and trimming</h3>
+          <p>Regular lawn maintenance through the growing season, same crew every week.</p>
+        </li>
+        <li class="service">
+          <h3>Spring and fall aeration</h3>
+          <p>Core aeration to open up compacted soil so water and seed reach the roots.</p>
+        </li>
+        <li class="service">
+          <h3>Spring power raking</h3>
+          <p>Pulls out the thatch left by winter so the lawn comes back thicker.</p>
+        </li>
+        <li class="service">
+          <h3>Sprinkler blowouts and repairs</h3>
+          <p>Winterizing blowouts, plus head replacement when one gets clipped.</p>
+        </li>
+        <li class="service">
+          <h3>Lawn cleanups</h3>
+          <p>Spring and fall cleanups, leaves and debris hauled away.</p>
+        </li>
+        <li class="service">
+          <h3>Winter snow removal</h3>
+          <p>Driveways, walks and steps cleared through the storm season.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="callband" aria-labelledby="callband-title">
+    <div class="wrap callband-row">
+      <div>
+        <h2 id="callband-title">Not sure what you need?</h2>
+        <p>Call and describe the problem.</p>
+      </div>
+      <a class="btn btn-call" href="tel:+17196414191">
+        <span class="btn-label">Call TLC Lawn Care and Snow Removal</span>
+        <span class="btn-number">(719) 641-4191</span>
+      </a>
+    </div>
+  </section>
+  
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title">Where we work and when</h2>
+        <p>A family-owned crew that has kept Broadmoor-area lawns in shape for years, and clears the same driveways and walks once the snow starts. Named a Nextdoor Neighborhood Favorite in 2021 and again in 2023.</p>
+        <h3>Service area</h3>
+        <ul class="area-list">
+          <li>Broadmoor</li>
+          <li>Cheyenne Mountain</li>
+          <li>Skyway</li>
+          <li>Stratton Meadows</li>
+          <li>Ivywild</li>
+        </ul>
+        <h3>Licensing and insurance</h3>
+        <ul class="cred-list">
+          <li>Nextdoor Neighborhood Favorite, 2021 and 2023</li>
+          <li>Family owned and operated</li>
+          <li>Licensed Colorado LLC</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <table class="hours">
+          <caption class="sr-only">Business hours</caption>
+          <tbody>
+            <tr><th scope="row">Storm days</th><td>Snow routes start early</td></tr>
+            <tr><th scope="row">Mon to Fri</th><td>Calls and quotes</td></tr>
+          </tbody>
+        </table>
+        <p class="contact-lines">
+          <a href="tel:+17196414191">(719) 641-4191</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="estimate" id="estimate" aria-labelledby="estimate-title">
+    <div class="wrap narrow">
+      <h2 id="estimate-title">Request an estimate</h2>
+      <p>Call and tell us what you need.</p>
+      <a class="btn btn-call" href="tel:+17196414191">
+        <span class="btn-label">Call TLC Lawn Care and Snow Removal</span>
+        <span class="btn-number">(719) 641-4191</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">TLC Lawn Care and Snow Removal</p>
+    <p>Lawn Care &amp; Snow Removal in The Broadmoor area and southwest Colorado Springs</p>
+    <p><a href="tel:+17196414191">(719) 641-4191</a></p>
+    <p class="foot-small">&copy; 2026 TLC Lawn Care and Snow Removal</p>
+  </div>
+</footer>
+<a class="callbar" href="tel:+17196414191">Call (719) 641-4191</a>
+</body>
+</html>

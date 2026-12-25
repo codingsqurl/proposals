@@ -1,0 +1,4 @@
+# Not a live site: a mockup or unsolicited proposal. Do not index.
+User-agent: *
+Disallow: /
+Noindex: /
