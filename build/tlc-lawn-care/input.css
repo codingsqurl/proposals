@@ -70,10 +70,6 @@
 }
 
 @layer components {
-  /* The call button gets the number large and the verb small. */
-  .call-btn { flex-direction: column; gap: 0; line-height: 1.1; height: auto; min-height: 3.5rem; padding-block: 0.6rem; }
-  .call-btn .call-verb { font-size: 0.85rem; font-weight: 600; }
-  .call-btn .call-num { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.01em; }
 
   /* The year: spring, summer and fall sit under a "growing season" rail;
      winter sits apart, on the snow side. */
@@ -85,3 +81,18 @@
     .year-winter-cap { grid-column: 4; grid-row: 1; }
   }
 }
+
+/* Two-line call buttons: the number large, the verb small. Unlayered on
+   purpose so it beats daisyUI's fixed .btn height (layered rules always
+   lose to unlayered ones); the button grows with its content and keeps
+   even padding above and below. */
+.btn.call-btn {
+  flex-direction: column;
+  gap: 0.2rem;
+  height: auto;
+  min-height: 4.5rem;
+  padding-block: 0.9rem;
+  line-height: 1.15;
+}
+.call-btn .call-verb { font-size: 0.875rem; font-weight: 600; }
+.call-btn .call-num { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1; }
