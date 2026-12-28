@@ -1,0 +1,98 @@
+/* TLC Lawn Care and Snow Removal proposal page.
+   Build: npm ci && npm run build  (writes ../../tlc-lawn-care/styles.css) */
+@import "tailwindcss" source(none);
+@source "../../tlc-lawn-care/index.html";
+
+@plugin "daisyui" {
+  themes: false;
+  include: button, badge, table, footer, rootcolor, properties;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "tlc";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #eef3f0;
+  --color-base-300: #d3ddd7;
+  --color-base-content: #16221b;
+  --color-primary: #1f6f4a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2c4a60;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b9dd9c;
+  --color-accent-content: #10301f;
+  --color-neutral: #13261c;
+  --color-neutral-content: #eaf1ec;
+  --color-info: #2c4a60;
+  --color-info-content: #ffffff;
+  --color-success: #1f6f4a;
+  --color-success-content: #ffffff;
+  --color-warning: #f2c94c;
+  --color-warning-content: #3a2c00;
+  --color-error: #b42318;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-pine: #13261c;
+  --color-frost: #eef3f0;
+  --color-slate-winter: #2c4a60;
+  --color-grass: #b9dd9c;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-size: 17px; line-height: 1.55; }
+  :focus-visible { outline: 3px solid #1a56db; outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+
+  /* The year: spring, summer and fall sit under a "growing season" rail;
+     winter sits apart, on the snow side. */
+  .year { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
+  .year-rail { grid-column: 1 / -1; }
+  @media (min-width: 768px) {
+    .year { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0.75rem; }
+    .year-rail { grid-column: 1 / 4; grid-row: 1; }
+    .year-winter-cap { grid-column: 4; grid-row: 1; }
+  }
+}
+
+/* Two-line call buttons: the number large, the verb small. Unlayered on
+   purpose so it beats daisyUI's fixed .btn height (layered rules always
+   lose to unlayered ones); the button grows with its content and keeps
+   even padding above and below. */
+.btn.call-btn {
+  flex-direction: column;
+  gap: 0.2rem;
+  height: auto;
+  min-height: 4.5rem;
+  padding-block: 0.9rem;
+  line-height: 1.15;
+}
+.call-btn .call-verb { font-size: 0.875rem; font-weight: 600; }
+.call-btn .call-num { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1; }
